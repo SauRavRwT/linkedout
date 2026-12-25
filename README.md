@@ -12,12 +12,15 @@ LinkedOut is a place to share the real reasons people leave a job—or are let g
 
 ## Features
 
-- Email/password Firebase Authentication with verified email and unique public handles.
+- Firebase Authentication with email/password **or Google**, verified email, and unique public handles.
+- Password reset by email, show/hide password, a strength meter on sign-up, and a “keep me signed in” option (local vs. session persistence).
+- Live username availability while you type (best-effort; the Firestore transaction stays the source of truth).
+- Email verification that continues on its own once the link is clicked, with a resend cooldown.
 - Stories with a company, message, and outcome: **I quit** or **I was let go**.
 - Nested, anonymous conversations on stories, with replies up to 2,000 characters.
-- Live, newest-first story feed with outcome filters.
-- Responsive Liquid Glass interface with a persistent light/dark theme switch.
-- A dedicated About page and account sign-in, sign-up, verification, and logout flows.
+- Live, newest-first story feed with animated outcome filters.
+- Smooth scrolling with [Lenis](https://github.com/darkroomengineering/lenis), scroll-reveal and page transitions with [Motion](https://motion.dev), and skeleton loading states. All motion respects “reduce motion”.
+- Responsive Liquid Glass interface with a sticky header, mobile menu, and persistent light/dark theme.
 - Optional Firebase App Check with reCAPTCHA v3 to help protect Firebase requests.
 - Firestore rules for unique handles, verified accounts, and validated story submissions.
 
@@ -25,6 +28,7 @@ LinkedOut is a place to share the real reasons people leave a job—or are let g
 
 - React
 - Vite
+- Motion and Lenis
 - Firebase Authentication
 - Cloud Firestore
 
@@ -48,8 +52,8 @@ LinkedOut is a place to share the real reasons people leave a job—or are let g
 
 ### Configure Firebase
 
-1. In Firebase Console, enable **Authentication → Sign-in method → Email/Password**.
-2. Set up an email template under **Authentication → Templates → Email address verification**.
+1. In Firebase Console, enable **Authentication → Sign-in method → Email/Password**. To offer Google sign-in, enable **Google** there too, and make sure every domain you serve from (for example `localhost` and `sauravrwt.github.io`) is listed under **Authentication → Settings → Authorized domains**.
+2. Set up the email templates under **Authentication → Templates → Email address verification** and **Password reset**.
 3. Create a Cloud Firestore database in **Native mode**. Datastore mode is not supported by the Firebase Firestore client SDK. If the project’s default database is in Datastore mode, create a Native mode database with a separate database ID or use another Firebase project.
 4. Publish [the Firestore rules](./firestore.rules) to the same Native mode database. They require a verified email before username claims, stories, or replies can be written. Reply writes also require a rule allowing authenticated users to create validated documents at `posts/{postId}/replies/{replyId}`.
 5. Copy [`.env.example`](./.env.example) to `.env` and set the Firebase Web app values:

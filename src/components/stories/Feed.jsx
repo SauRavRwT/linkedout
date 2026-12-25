@@ -1,6 +1,9 @@
 import { useMemo } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { StoryCard } from "./Card.jsx";
 import { ArrowIcon } from "../shared/Icons.jsx";
+import { FeedSkeleton, Skeleton } from "../shared/Skeleton.jsx";
+import { Reveal } from "../shared/Reveal.jsx";
 import "./Feed.css";
 
 const filters = [
@@ -18,6 +21,7 @@ export function Feed({
   firebaseConfigured,
   username,
   firebaseApi,
+  onWriteStory,
 }) {
   const filteredPosts = useMemo(
     () =>
@@ -28,7 +32,7 @@ export function Feed({
   );
   return (
     <section className="stories-section" id="stories">
-      <div className="section-heading">
+      <Reveal className="section-heading">
         <div>
           <p className="eyebrow section-eyebrow">
             <span className="eyebrow-dot" /> OUT OF OFFICE, INTO THE OPEN
@@ -38,11 +42,15 @@ export function Feed({
             A little clarity from people who’ve been there.
           </p>
         </div>
-        <div className="story-count">
-          <span className="count-spark">✳</span>
-          {posts.length} {posts.length === 1 ? "story" : "stories"} shared
-        </div>
-      </div>
+        {postsLoading ? (
+          <Skeleton width={124} height={34} radius={999} />
+        ) : (
+          <div className="story-count">
+            <span className="count-spark">✳</span>
+            {posts.length} {posts.length === 1 ? "story" : "stories"} shared
+          </div>
+        )}
+      </Reveal>
 
       <div className="feed-layout">
         <div className="feed-column">
@@ -62,7 +70,18 @@ export function Feed({
                   onClick={() => setFilter(item.value)}
                   aria-pressed={filter === item.value}
                 >
-                  {item.label}
+                  {filter === item.value && (
+                    <motion.span
+                      className="filter-pill"
+                      layoutId="filter-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 500,
+                        damping: 40,
+                      }}
+                    />
+                  )}
+                  <span className="filter-label">{item.label}</span>
                 </button>
               ))}
             </div>
@@ -72,22 +91,26 @@ export function Feed({
           </div>
 
           {postsLoading ? (
-            <div className="feed-state">
-              <span className="loader" /> Gathering the stories…
-            </div>
+            <FeedSkeleton />
           ) : filteredPosts.length ? (
-            <div className="story-list">
-              {filteredPosts.map((post) => (
-                <StoryCard
-                  key={post.id}
-                  post={post}
-                  username={username}
-                  firebaseApi={firebaseApi}
-                />
-              ))}
-            </div>
+            <motion.div className="story-list" layout>
+              <AnimatePresence mode="popLayout" initial={false}>
+                {filteredPosts.map((post) => (
+                  <StoryCard
+                    key={post.id}
+                    post={post}
+                    username={username}
+                    firebaseApi={firebaseApi}
+                  />
+                ))}
+              </AnimatePresence>
+            </motion.div>
           ) : (
-            <div className="empty-feed glass-panel">
+            <motion.div
+              className="empty-feed glass-panel"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
               <span className="empty-icon" aria-hidden="true">
                 ↗
               </span>
@@ -105,12 +128,20 @@ export function Feed({
                     ? "The story feed is temporarily unavailable. Check your Firebase configuration and connection, then try again."
                     : "This space is new. When someone is ready to share, their words will find a home here."}
               </p>
-              {username && (
-                <a className="text-link" href="#/signup">
+              {firebaseConfigured && !firebaseError && (
+                <a
+                  className="text-link"
+                  href={username ? "#join" : "#/signup"}
+                  onClick={(event) => {
+                    if (!username) return;
+                    event.preventDefault();
+                    onWriteStory();
+                  }}
+                >
                   Tell your story <ArrowIcon />
                 </a>
               )}
-            </div>
+            </motion.div>
           )}
         </div>
       </div>

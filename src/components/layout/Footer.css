@@ -6,13 +6,13 @@
   gap: 18px;
   border-top: 1px solid rgba(68, 61, 108, 0.08);
   color: #9a97a9;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .footer-brand {
   gap: 7px;
   color: #55516c;
-  font-size: 13px;
+  font-size: 15.5px;
 }
 
 .footer-brand .brand-mark {
@@ -28,7 +28,7 @@
 
 .footer-note {
   color: #9995ad;
-  font-size: 8px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.8px;
 }

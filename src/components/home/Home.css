@@ -17,7 +17,8 @@
 }
 
 .hero-copy h1 {
-  max-width: 555px;
+  max-width: 580px;
+  text-wrap: balance;
   margin: 24px 0 20px;
   color: #29263f;
   font-family: var(--heading);
@@ -27,7 +28,13 @@
   line-height: 1.08;
 }
 
-.hero-copy h1 span {
+.hero-word,
+.hero-accent {
+  display: inline-block;
+  white-space: pre;
+}
+
+.hero-copy h1 .hero-accent {
   color: var(--purple);
   font-family: var(--serif);
   font-weight: 520;
@@ -38,7 +45,7 @@
 .hero-description {
   max-width: 435px;
   color: #77758b;
-  font-size: 13px;
+  font-size: 15.5px;
   line-height: 1.9;
 }
 
@@ -48,7 +55,7 @@
   gap: 13px;
   margin-top: 58px;
   color: #9290a2;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .join-panel {
@@ -66,7 +73,7 @@
 
 .step-count {
   color: #aba8bc;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 750;
   letter-spacing: 1.1px;
 }
@@ -89,7 +96,7 @@
 .form-stack > label {
   margin-bottom: 8px;
   color: #4d4a62;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 680;
 }
 
@@ -122,7 +129,7 @@
   padding: 0 12px;
   border-radius: 11px;
   color: #8b85b1;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .handle-input input {
@@ -132,7 +139,7 @@
   background: transparent;
   color: #39344e;
   font: inherit;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .handle-input input:focus {
@@ -148,7 +155,7 @@
 .field-hint {
   margin: 7px 0 0;
   color: #aaa7b7;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .primary-button {
@@ -167,7 +174,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
   cursor: pointer;
   font: inherit;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 680;
   transition:
     transform 0.2s ease,
@@ -194,7 +201,7 @@
   gap: 6px;
   margin: 15px 0 0;
   color: #9996a9;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .privacy-note span {
@@ -234,7 +241,7 @@
   border-radius: 999px;
   color: #7165b5;
   background: rgba(240, 237, 255, 0.58);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -254,7 +261,7 @@
   padding: 0 11px;
   border-radius: 10px;
   font: inherit;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .post-form .text-input + label {
@@ -268,7 +275,7 @@
   resize: vertical;
   border-radius: 10px;
   font: inherit;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
@@ -277,7 +284,7 @@
   justify-content: space-between;
   margin-top: 5px;
   color: #aaa7b7;
-  font-size: 8px;
+  font-size: 11.5px;
 }
 
 .post-form .primary-button {
@@ -289,7 +296,7 @@
   color: #f0edf9;
 }
 
-:root[data-theme="dark"] .hero-copy h1 span {
+:root[data-theme="dark"] .hero-copy h1 .hero-accent {
   color: #b2a5ff;
 }
 
@@ -357,7 +364,7 @@
     letter-spacing: -2.6px;
   }
 
-  .hero-copy h1 span {
+  .hero-copy h1 .hero-accent {
     letter-spacing: -3px;
   }
 
@@ -384,13 +391,13 @@
     letter-spacing: -2.6px;
   }
 
-  .hero-copy h1 span {
+  .hero-copy h1 .hero-accent {
     letter-spacing: -3.1px;
   }
 
   .hero-description {
     max-width: 470px;
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .hero-proof {
@@ -426,7 +433,7 @@
   background: rgba(255, 255, 255, 0.55);
   cursor: pointer;
   font: inherit;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 650;
   text-align: center;
   text-decoration: none;
@@ -449,4 +456,98 @@
 
 :root[data-theme="dark"] .secondary-button:hover:not(:disabled) {
   background: rgba(65, 57, 91, 0.9);
+}
+
+.posting-as {
+  max-width: 70%;
+  overflow: hidden;
+  color: #8d899e;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.posting-as strong {
+  color: #5e51b0;
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .posting-as strong {
+  color: #c6bbff;
+}
+
+.join-panel {
+  scroll-margin-top: 96px;
+}
+
+.post-form .text-input {
+  height: 46px;
+  padding: 0 13px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+.post-form textarea {
+  min-height: 130px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+.post-form .primary-button,
+.home-account-actions .primary-button {
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.home-account-actions .secondary-button {
+  min-height: 46px;
+  font-size: 14px;
+}
+
+.primary-button {
+  font-size: 15px;
+}
+
+.primary-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.outcome-option {
+  min-height: 42px;
+}
+
+/* 16px inputs stop iOS Safari from zooming the page on focus. */
+@media (max-width: 680px) {
+  .text-input,
+  .handle-input input,
+  .password-input input,
+  .post-form textarea,
+  .reply-form textarea {
+    font-size: 16px !important;
+  }
+
+  .hero-section {
+    min-height: 0;
+  }
+}
+
+/* Wrapped inputs show one focus ring on the wrapper, not the inner input. */
+.handle-input input:focus-visible,
+.password-input input:focus-visible {
+  outline: none;
+}
+
+.input-wrap.handle-input:focus-within,
+.input-wrap.password-input:focus-within {
+  border-color: rgba(112, 96, 215, 0.55);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 3px rgba(112, 96, 215, 0.12);
+}
+
+:root[data-theme="dark"] .input-wrap.handle-input:focus-within,
+:root[data-theme="dark"] .input-wrap.password-input:focus-within {
+  border-color: rgba(173, 158, 255, 0.7);
+  background: rgba(29, 27, 42, 0.94);
+  box-shadow: 0 0 0 3px rgba(145, 127, 235, 0.17);
 }

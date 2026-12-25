@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { formatDate, buildReplyTree } from "../shared/helpers.js";
+import { ReplySkeleton } from "../shared/Skeleton.jsx";
+import { easeOutExpo } from "../shared/motion.js";
 import "./Card.css";
 
 export function ReplyComposer({
@@ -61,53 +63,66 @@ export function ReplyComposer({
       >
         {isOpen ? "Close reply" : parentId ? "Reply" : "Reply to story"}
       </button>
-      {isOpen && (
-        <form
-          className="reply-form"
-          onSubmit={handleReplySubmit}
-          aria-label={
-            parentId ? `Reply to @${parentUsername}` : "Reply to this story"
-          }
-        >
-          <label htmlFor={inputId}>Your reply to @{parentUsername}</label>
-          <textarea
-            id={inputId}
-            name="reply"
-            maxLength={2000}
-            rows={3}
-            placeholder="Keep the conversation going…"
-            value={message}
-            onChange={(event) => setMessage(event.target.value)}
-            disabled={replyLoading}
-            required
-          />
-          <div className="reply-form-footer">
-            <span>{message.length} / 2,000</span>
-            <div>
-              <button
-                type="button"
-                className="reply-cancel"
-                onClick={() => setIsOpen(false)}
-                disabled={replyLoading}
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="reply-submit"
-                disabled={replyLoading || !message.trim()}
-              >
-                {replyLoading ? "Sending…" : "Send reply"}
-              </button>
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.form
+            className="reply-form"
+            initial={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0 }}
+            animate={{
+              opacity: 1,
+              height: "auto",
+              marginTop: 8,
+              marginBottom: 12,
+            }}
+            exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0 }}
+            transition={{ duration: 0.3, ease: easeOutExpo }}
+            onSubmit={handleReplySubmit}
+            aria-label={
+              parentId ? `Reply to @${parentUsername}` : "Reply to this story"
+            }
+          >
+            <label htmlFor={inputId}>Your reply to @{parentUsername}</label>
+            <textarea
+              data-lenis-prevent
+              autoFocus
+              id={inputId}
+              name="reply"
+              maxLength={2000}
+              rows={3}
+              placeholder="Keep the conversation going…"
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              disabled={replyLoading}
+              required
+            />
+            <div className="reply-form-footer">
+              <span>{message.length} / 2,000</span>
+              <div>
+                <button
+                  type="button"
+                  className="reply-cancel"
+                  onClick={() => setIsOpen(false)}
+                  disabled={replyLoading}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="reply-submit"
+                  disabled={replyLoading || !message.trim()}
+                >
+                  {replyLoading ? "Sending…" : "Send reply"}
+                </button>
+              </div>
             </div>
-          </div>
-          {error && (
-            <p className="reply-error" role="alert">
-              {error}
-            </p>
-          )}
-        </form>
-      )}
+            {error && (
+              <p className="reply-error" role="alert">
+                {error}
+              </p>
+            )}
+          </motion.form>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -143,7 +158,7 @@ export function ReplyThread({ replies, postId, username, firebaseApi }) {
   );
 }
 
-export function StoryCard({ post, username, firebaseApi }) {
+export function StoryCard({ post, username, firebaseApi, ref }) {
   const [replies, setReplies] = useState([]);
   const [repliesLoading, setRepliesLoading] = useState(true);
   const [replyError, setReplyError] = useState("");
@@ -177,12 +192,14 @@ export function StoryCard({ post, username, firebaseApi }) {
 
   return (
     <motion.article
+      ref={ref}
       className="story-card glass-panel"
-      layout
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -3 }}
-      transition={{ duration: 0.2, ease: "easeOut" }}
+      layout="position"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.18 } }}
+      transition={{ duration: 0.6, ease: easeOutExpo }}
     >
       <div className="story-card-top">
         <div className="story-author">
@@ -206,7 +223,9 @@ export function StoryCard({ post, username, firebaseApi }) {
       <div className="story-card-bottom">
         <span>SHARED ANONYMOUSLY</span>
         <span className="reply-count">
-          {replies.length} {replies.length === 1 ? "reply" : "replies"}
+          {repliesLoading
+            ? "…"
+            : `${replies.length} ${replies.length === 1 ? "reply" : "replies"}`}
         </span>
         <span className="story-spark" aria-hidden="true">
           ✳
@@ -220,11 +239,7 @@ export function StoryCard({ post, username, firebaseApi }) {
           username={username}
           firebaseApi={firebaseApi}
         />
-        {repliesLoading && (
-          <p className="reply-status" role="status">
-            Loading replies…
-          </p>
-        )}
+        {repliesLoading && <ReplySkeleton />}
         {replyError && (
           <p className="reply-error" role="alert">
             {replyError}

@@ -17,7 +17,7 @@
 }
 
 .section-eyebrow {
-  font-size: 8px;
+  font-size: 11.5px;
 }
 
 .section-heading h2 {
@@ -30,7 +30,7 @@
 
 .section-subtitle {
   color: #89869b;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .story-count {
@@ -42,7 +42,7 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.47);
   color: #828095;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .count-spark {
@@ -71,14 +71,15 @@
 }
 
 .filter-tab {
-  padding: 8px 11px;
+  position: relative;
+  padding: 9px 14px;
   border: 1px solid transparent;
   border-radius: 999px;
   color: #8c899e;
   background: transparent;
   cursor: pointer;
   font: inherit;
-  font-size: 9px;
+  font-size: 12px;
   transition: 0.2s ease;
 }
 
@@ -97,7 +98,7 @@
 .feed-sort {
   padding-top: 11px;
   color: #a09dae;
-  font-size: 8px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.8px;
 }
@@ -121,7 +122,7 @@
 .feed-state {
   gap: 10px;
   color: #8d899e;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .loader {
@@ -160,13 +161,13 @@
 .empty-feed p {
   max-width: 335px;
   color: #89869b;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.8;
 }
 
 .empty-feed .text-link {
   margin-top: 13px;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 :root[data-theme="dark"] .stories-section {
@@ -233,7 +234,7 @@
     margin-top: 17px;
     padding: 8px 9px;
     white-space: nowrap;
-    font-size: 8px;
+    font-size: 11.5px;
   }
 
   .feed-layout {
@@ -252,11 +253,11 @@
 
   .filter-tab {
     padding: 8px 9px;
-    font-size: 8px;
+    font-size: 11.5px;
   }
 
   .feed-sort {
-    font-size: 7px;
+    font-size: 11px;
     letter-spacing: 0.5px;
   }
 }
@@ -273,4 +274,82 @@
   display: block;
   max-width: 790px;
   margin: 0 auto;
+}
+
+.stories-section {
+  scroll-margin-top: 72px;
+}
+
+.filter-tab.active {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.filter-pill {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(112, 96, 215, 0.15);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 10px rgba(78, 64, 149, 0.07);
+}
+
+.filter-label {
+  position: relative;
+}
+
+:root[data-theme="dark"] .filter-tab.active {
+  background: transparent;
+}
+
+:root[data-theme="dark"] .filter-pill {
+  border-color: rgba(183, 169, 255, 0.2);
+  background: rgba(55, 49, 78, 0.8);
+}
+
+.feed-toolbar {
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .feed-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filter-tab {
+    flex: 1 0 auto;
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .feed-sort {
+    display: none;
+  }
+
+  .section-heading {
+    flex-direction: column;
+  }
+
+  .story-count {
+    margin-top: 0;
+  }
+}
+
+.section-heading {
+  max-width: 790px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (max-width: 680px) {
+  .section-heading {
+    margin-left: 2px;
+  }
 }

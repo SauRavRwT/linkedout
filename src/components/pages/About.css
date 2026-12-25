@@ -34,7 +34,7 @@
 
 .about-card > p:not(.panel-kicker) {
   color: #858297;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.8;
 }
 
@@ -51,12 +51,12 @@
   align-items: baseline;
   gap: 10px;
   color: #747186;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .about-card li span {
   color: #a59ed5;
-  font-size: 8px;
+  font-size: 11.5px;
   font-weight: 750;
   letter-spacing: 0.5px;
 }
@@ -105,7 +105,7 @@
 
 .about-hero > p:last-child {
   color: #77758b;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.85;
 }
 
@@ -154,7 +154,7 @@
 
 .about-principle > span {
   color: #8174d3;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 750;
   letter-spacing: 1px;
 }
@@ -171,7 +171,7 @@
 .about-principle p {
   margin: 0;
   color: #858297;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.8;
 }
 
@@ -207,4 +207,9 @@
   .about-hero h1 {
     font-size: clamp(40px, 11vw, 55px);
   }
+}
+
+.about-hero h1 {
+  margin-bottom: 20px;
+  text-wrap: balance;
 }

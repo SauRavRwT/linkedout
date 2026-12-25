@@ -1,7 +1,11 @@
 import { motion } from "motion/react";
-import { ArrowIcon } from "../shared/Icons.jsx";
+import { ArrowIcon, Spinner } from "../shared/Icons.jsx";
+import { JoinPanelSkeleton } from "../shared/Skeleton.jsx";
+import { easeOutExpo, staggerChild, staggerParent } from "../shared/motion.js";
 import { firebaseConfigured } from "../../lib/firebase-config.js";
 import "./Home.css";
+
+const headlineWords = ["The", "truth", "doesn’t", "fit", "in", "an"];
 
 export function Home({
   authLoading,
@@ -16,24 +20,73 @@ export function Home({
   storyCharactersRemaining,
   postLoading,
   handlePostSubmit,
+  onReadStories,
 }) {
   return (
     <section className="hero-section">
-      <div className="hero-copy">
-        <div className="eyebrow">
+      <motion.div
+        className="hero-copy"
+        variants={staggerParent}
+        initial="hidden"
+        animate="show"
+      >
+        <motion.div className="eyebrow" variants={staggerChild}>
           <span className="eyebrow-dot" /> THE EXIT INTERVIEW, AFTER THE EXIT
-        </div>
-        <h1>
-          The truth doesn’t fit in an <span>exit interview.</span>
-        </h1>
-        <p className="hero-description">
+        </motion.div>
+        <motion.h1
+          variants={staggerParent}
+          aria-label="The truth doesn’t fit in an exit interview."
+        >
+          {headlineWords.map((word) => (
+            <motion.span
+              key={word}
+              className="hero-word"
+              aria-hidden="true"
+              variants={{
+                hidden: { opacity: 0, y: "0.45em", filter: "blur(6px)" },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  filter: "blur(0px)",
+                  transition: { duration: 0.8, ease: easeOutExpo },
+                },
+              }}
+            >
+              {word}{" "}
+            </motion.span>
+          ))}
+          <motion.span
+            className="hero-accent"
+            aria-hidden="true"
+            variants={{
+              hidden: { opacity: 0, y: "0.45em", filter: "blur(6px)" },
+              show: {
+                opacity: 1,
+                y: 0,
+                filter: "blur(0px)",
+                transition: { duration: 0.9, ease: easeOutExpo },
+              },
+            }}
+          >
+            exit interview.
+          </motion.span>
+        </motion.h1>
+        <motion.p className="hero-description" variants={staggerChild}>
           The unfiltered stories behind the jobs we left — and the ones that let
           us go. Share with a unique handle; your email stays private.
-        </p>
-        <a className="text-link" href="#stories">
+        </motion.p>
+        <motion.a
+          className="text-link"
+          href="#stories"
+          variants={staggerChild}
+          onClick={(event) => {
+            event.preventDefault();
+            onReadStories();
+          }}
+        >
           Read the stories <ArrowIcon />
-        </a>
-        <div className="hero-proof">
+        </motion.a>
+        <motion.div className="hero-proof" variants={staggerChild}>
           <div className="avatar-stack" aria-hidden="true">
             <span>✳</span>
             <span>↗</span>
@@ -41,14 +94,15 @@ export function Home({
             <span>+</span>
           </div>
           <span>A little less alone, one story at a time.</span>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
       <motion.div
         className="glass-panel join-panel"
         id="join"
-        whileHover={{ y: -3 }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
+        initial={{ opacity: 0, y: 28, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.9, delay: 0.25, ease: easeOutExpo }}
       >
         {!firebaseConfigured ? (
           <div className="setup-state">
@@ -63,6 +117,8 @@ export function Home({
             </p>
             <span className="setup-tag">Firebase setup required</span>
           </div>
+        ) : authLoading ? (
+          <JoinPanelSkeleton />
         ) : !username ? (
           <div className="setup-state home-account-state">
             <div className="panel-icon setup-icon" aria-hidden="true">
@@ -76,13 +132,11 @@ export function Home({
                 : "YOUR STORY, YOUR HANDLE"}
             </p>
             <h2>
-              {authLoading
-                ? "Opening the story room."
-                : authUser
-                  ? authUser.emailVerified
-                    ? "Choose your unique handle."
-                    : "Verify your email to continue."
-                  : "A space for what really happened."}
+              {authUser
+                ? authUser.emailVerified
+                  ? "Choose your unique handle."
+                  : "Verify your email to continue."
+                : "A space for what really happened."}
             </h2>
             <p className="panel-description">
               {authUser
@@ -91,28 +145,26 @@ export function Home({
                   : `We sent a verification link to ${authUser.email}. Your email stays private.`
                 : "Read the stories, or make a private account to share yours. Your email is never shown publicly."}
             </p>
-            {!authLoading && (
-              <div className="home-account-actions">
-                {!authUser ? (
-                  <>
-                    <a className="primary-button" href="#/signup">
-                      Create an account <ArrowIcon />
-                    </a>
-                    <a className="secondary-button" href="#/signin">
-                      I already have an account
-                    </a>
-                  </>
-                ) : authUser.emailVerified ? (
-                  <a className="primary-button" href="#/profile">
-                    Finish your profile <ArrowIcon />
+            <div className="home-account-actions">
+              {!authUser ? (
+                <>
+                  <a className="primary-button" href="#/signup">
+                    Create an account <ArrowIcon />
                   </a>
-                ) : (
-                  <a className="primary-button" href="#/verify">
-                    Continue verification <ArrowIcon />
+                  <a className="secondary-button" href="#/signin">
+                    I already have an account
                   </a>
-                )}
-              </div>
-            )}
+                </>
+              ) : authUser.emailVerified ? (
+                <a className="primary-button" href="#/profile">
+                  Finish your profile <ArrowIcon />
+                </a>
+              ) : (
+                <a className="primary-button" href="#/verify">
+                  Continue verification <ArrowIcon />
+                </a>
+              )}
+            </div>
           </div>
         ) : (
           <>
@@ -120,7 +172,9 @@ export function Home({
               <div className="panel-icon" aria-hidden="true">
                 ↗
               </div>
-              <span className="step-count">02 / 02</span>
+              <span className="posting-as">
+                Posting as <strong>@{username}</strong>
+              </span>
             </div>
             <p className="panel-kicker">LET IT OUT</p>
             <h2>Your side of the story.</h2>
@@ -176,6 +230,7 @@ export function Home({
               </fieldset>
               <label htmlFor="story">What really happened?</label>
               <textarea
+                data-lenis-prevent
                 id="story"
                 name="story"
                 autoComplete="off"
@@ -201,6 +256,7 @@ export function Home({
                   postLoading || !company.trim() || message.trim().length < 20
                 }
               >
+                {postLoading && <Spinner />}
                 {postLoading ? "Sharing your story…" : "Share anonymously"}
                 {!postLoading && <ArrowIcon />}
               </button>
