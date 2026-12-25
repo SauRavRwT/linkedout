@@ -1,0 +1,1 @@
+import{c as e}from"./firebase-vendor-C8ObvLwv.js";import"./firebase-vendor-BfTGNO7L.js";import"./firebase-vendor-t6XVPPWr.js";e(`firebase`,`13.1.0`,`app`);
